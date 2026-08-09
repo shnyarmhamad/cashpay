@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  @apply bg-slate-950 text-slate-200;
+}
+
+/* Base print hiding */
+.print-only {
+  display: none;
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  /* Hide everything in the app by default during print */
+  #app > div > aside,
+  #app > div > main > div > header,
+  #app > div > main > div > div:not(.print-only) {
+    display: none !important;
+  }
+
+  /* Show the print template */
+  .print-only {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white;
+  }
+
+  /* 
+   * Printer logic: 
+   * If width is small (like 80mm thermal printers which are ~300px), 
+   * we show thermal and hide A4.
+   * If width is larger (like standard A4), we show A4 and hide thermal.
+   */
+  @media (max-width: 400px) {
+    .a4-statement {
+      display: none !important;
+    }
+    .thermal-receipt {
+      display: block !important;
+      width: 100%;
+      font-family: monospace;
+      padding: 0;
+      margin: 0;
+    }
+    @page {
+      margin: 0;
+      size: 80mm 200mm; /* typical thermal roll */
+    }
+  }
+
+  @media (min-width: 401px) {
+    .thermal-receipt {
+      display: none !important;
+    }
+    .a4-statement {
+      display: block !important;
+      padding: 2cm;
+    }
+    @page {
+      margin: 0;
+      size: A4;
+    }
+  }
+}
