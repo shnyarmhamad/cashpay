@@ -2,15 +2,15 @@
   <div class="p-8">
     <header class="mb-8 flex justify-between items-center">
       <div>
-        <h1 class="text-3xl font-bold tracking-tight">Dashboard</h1>
-        <p class="text-slate-400 mt-1">Live market overview and quick actions</p>
+        <h1 class="text-3xl font-bold tracking-tight">داشبۆرد</h1>
+        <p class="text-slate-400 mt-1">کورتەی بازاڕی ڕاستەوخۆ و کردارە خێراکان</p>
       </div>
       <div class="flex items-center gap-3">
         <span class="relative flex h-3 w-3">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
           <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
         </span>
-        <span class="text-emerald-400 font-medium text-sm">Live Rates Active</span>
+        <span class="text-emerald-400 font-medium text-sm">نرخە ڕاستەوخۆکان چالاکن</span>
       </div>
     </header>
 
@@ -28,18 +28,18 @@
             </div>
             <div>
               <h2 class="text-xl font-bold">{{ currency }}</h2>
-              <p class="text-slate-400 text-sm">vs IQD (Base)</p>
+              <p class="text-slate-400 text-sm">بەرامبەر دینار (بنەڕەت)</p>
             </div>
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-4">
           <div class="bg-slate-900/50 rounded-xl p-3 border border-slate-700/30">
-            <p class="text-xs text-slate-400 uppercase tracking-wider mb-1 font-semibold">Buy Rate</p>
+            <p class="text-xs text-slate-400 uppercase tracking-wider mb-1 font-semibold">نرخی کڕین</p>
             <p class="text-lg font-mono text-emerald-400">{{ formatCurrency(rate.buy) }}</p>
           </div>
           <div class="bg-slate-900/50 rounded-xl p-3 border border-slate-700/30">
-            <p class="text-xs text-slate-400 uppercase tracking-wider mb-1 font-semibold">Sell Rate</p>
+            <p class="text-xs text-slate-400 uppercase tracking-wider mb-1 font-semibold">نرخی فرۆشتن</p>
             <p class="text-lg font-mono text-rose-400">{{ formatCurrency(rate.sell) }}</p>
           </div>
         </div>
@@ -52,16 +52,16 @@
 
     <div class="bg-slate-800/80 backdrop-blur-sm border border-slate-700/50 rounded-2xl shadow-xl overflow-hidden">
       <div class="p-6 border-b border-slate-700/50">
-        <h2 class="text-xl font-bold">Recent Transactions</h2>
+        <h2 class="text-xl font-bold">مامەڵە نوێیەکان</h2>
       </div>
       <div class="p-0">
         <table class="w-full text-left">
           <thead class="bg-slate-900/50 text-slate-400 text-xs uppercase tracking-wider">
             <tr>
-              <th class="px-6 py-4 font-semibold">Customer</th>
-              <th class="px-6 py-4 font-semibold">Given (پارەی دراو)</th>
-              <th class="px-6 py-4 font-semibold">Owed (پارەی داواکراو)</th>
-              <th class="px-6 py-4 font-semibold text-right">Balance (قەرز)</th>
+              <th class="px-6 py-4 font-semibold">کڕیار</th>
+              <th class="px-6 py-4 font-semibold">پارەی دراو</th>
+              <th class="px-6 py-4 font-semibold">پارەی داواکراو</th>
+              <th class="px-6 py-4 font-semibold text-right">قەرز</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-700/50">
@@ -73,12 +73,12 @@
               <td class="px-6 py-4 text-emerald-400 font-mono">{{ formatCurrency(t.givenAmount) }}</td>
               <td class="px-6 py-4 text-rose-400 font-mono">{{ formatCurrency(t.owedAmount) }}</td>
               <td class="px-6 py-4 text-right font-mono" :class="t.balance < 0 ? 'text-rose-400' : 'text-slate-200'">
-                {{ formatCurrency(Math.abs(t.balance)) }} <span class="text-xs ml-1">{{ t.balance < 0 ? 'Debt' : 'Clear' }}</span>
+                {{ formatCurrency(Math.abs(t.balance)) }} <span class="text-xs ml-1">{{ t.balance < 0 ? 'قەرز' : 'پاکتاو' }}</span>
               </td>
             </tr>
             <tr v-if="recentTransactions.length === 0">
               <td colspan="4" class="px-6 py-8 text-center text-slate-500">
-                No recent transactions found.
+                هیچ مامەڵەیەکی نوێ نەدۆزرایەوە.
               </td>
             </tr>
           </tbody>

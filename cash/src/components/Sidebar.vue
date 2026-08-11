@@ -12,7 +12,7 @@
         active-class="bg-blue-600 hover:bg-blue-600 text-white"
       >
         <LayoutDashboard :size="20" />
-        <span class="font-medium">Dashboard</span>
+        <span class="font-medium">داشبۆرد</span>
       </router-link>
       
       <router-link 
@@ -21,11 +21,11 @@
         active-class="bg-blue-600 hover:bg-blue-600 text-white"
       >
         <Users :size="20" />
-        <span class="font-medium">Customers</span>
+        <span class="font-medium">کڕیارەکان</span>
       </router-link>
 
       <div class="pt-6 pb-2 px-3">
-        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Currencies</p>
+        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">دراوەکان</p>
       </div>
 
       <router-link 
